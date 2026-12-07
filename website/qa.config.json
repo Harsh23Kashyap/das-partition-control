@@ -1,0 +1,125 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": [
+    "das-bench-prefs"
+  ],
+  "steps": [
+    {
+      "name": "choose network 8",
+      "actions": [
+        {
+          "click": "#net-8"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#pair-title",
+            "^Network 8 against network 9$"
+          ]
+        },
+        {
+          "text": [
+            "#evidence-table",
+            "-0.0145"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "compare with network 2",
+      "actions": [
+        {
+          "select": [
+            "#compare",
+            "2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#pair-title",
+            "^Network 8 against network 2$"
+          ]
+        },
+        {
+          "text": [
+            "#evidence-table",
+            "same as stored"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arrow key moves to network 9",
+      "actions": [
+        {
+          "focus": "#net-8"
+        },
+        {
+          "press": "ArrowDown"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#pair-title",
+            "^Network 9 against network 2$"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open the evidence list",
+      "actions": [
+        {
+          "click": "#evidence-disclosure summary"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#evidence-list li"
+        },
+        {
+          "count": [
+            "#evidence-list li",
+            22
+          ]
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "reducedExpect": [
+      {
+        "hidden": "#play"
+      }
+    ],
+    "play": "#play",
+    "pausedExpect": [
+      {
+        "text": [
+          "#playstate",
+          "paused"
+        ]
+      }
+    ]
+  },
+  "colorSchemes": [
+    "dark"
+  ],
+  "export": {
+    "before": [
+      {
+        "click": "#net-5"
+      }
+    ],
+    "trigger": "#export",
+    "checker": "python3 website/tools/check_export.py {file}"
+  },
+  "minTabStops": 9
+}

@@ -1,0 +1,66 @@
+{
+ "label": "authored diagnostic",
+ "inputs": {
+  "results/baseline/baseline.json": "1f245c1cfdd074495c3d6005f54019fb1100b043d4887ea5ddc92f0e39a5349b"
+ },
+ "ordering_on_dev": {
+  "das": 0.9603906273841858,
+  "localist_algorithm1": 0.8374218940734863,
+  "brute_force": 0.7044531106948853
+ },
+ "pilot_difference": 0.053046875,
+ "se_within_network": 0.002627348711937544,
+ "assumed_sd_between_networks": 0.03,
+ "precision_floor_half_width": 0.02,
+ "by_cohort_size": [
+  {
+   "networks": 5,
+   "half_width_90": 0.0287,
+   "expected_lower_at_pilot": 0.0243,
+   "clears_floor": false
+  },
+  {
+   "networks": 6,
+   "half_width_90": 0.0248,
+   "expected_lower_at_pilot": 0.0283,
+   "clears_floor": false
+  },
+  {
+   "networks": 7,
+   "half_width_90": 0.0221,
+   "expected_lower_at_pilot": 0.0309,
+   "clears_floor": false
+  },
+  {
+   "networks": 8,
+   "half_width_90": 0.0202,
+   "expected_lower_at_pilot": 0.0329,
+   "clears_floor": false
+  },
+  {
+   "networks": 9,
+   "half_width_90": 0.0187,
+   "expected_lower_at_pilot": 0.0344,
+   "clears_floor": true
+  },
+  {
+   "networks": 10,
+   "half_width_90": 0.0175,
+   "expected_lower_at_pilot": 0.0356,
+   "clears_floor": true
+  },
+  {
+   "networks": 11,
+   "half_width_90": 0.0165,
+   "expected_lower_at_pilot": 0.0366,
+   "clears_floor": true
+  },
+  {
+   "networks": 12,
+   "half_width_90": 0.0156,
+   "expected_lower_at_pilot": 0.0374,
+   "clears_floor": true
+  }
+ ],
+ "smallest_cohort_clearing_floor": 9
+}

@@ -1,0 +1,27 @@
+queued 2026-12-02T02:35:59+0530
+started 2026-12-02T02:35:59+0530
+finished 2026-12-02T02:53:23+0530
+returncode 0 seconds 1043.478 timed_out False
+{
+ "included": 9,
+ "excluded_seeds": [],
+ "mean_difference": 0.07928818464279175,
+ "sd_difference": 0.0591376933124338,
+ "se_difference": 0.019712564437477934,
+ "one_sided_95_lower": 0.04262281478908279,
+ "ci90": [
+  0.04262281478908279,
+  0.11595355449650072
+ ],
+ "networks_with_positive_difference": 7,
+ "mean_das_test_iia": 0.8641579813427396,
+ "mean_partition_test_iia": 0.7848697966999478,
+ "mean_min_concentration": 0.6884480317433676,
+ "networks_below_discordant_floor": 0,
+ "decision": "supported: DAS exceeds the exhaustive partition control by more than the success margin",
+ "spearman_concentration_vs_difference": 0.4166666666666667,
+ "mechanism_check": "consistent"
+}
+
+
+exit 0 at 2026-12-02T02:53:23+0530

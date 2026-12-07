@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>DAS against the best neuron partition: an independent study</title>
+  <meta name="description" content="An independent study of distributed alignment search on the hierarchical equality task: a reproduction on our own development network and an extension that compares DAS with the best of all equal neuron partitions.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="legend">Independent study: DAS on hierarchical equality</p>
+  </header>
+  <main id="main">
+    <section class="first" aria-labelledby="question">
+      <div class="first-copy">
+        <p class="legend">Hierarchical equality, layer 1 of a network with 16 hidden units</p>
+        <h1 id="question">Does a learned rotation carry the two equality variables better than the best plain split of the neurons?</h1>
+        <h2 class="minor">What the paper showed: Table 1, training-data IIA, best of 3 seeds</h2>
+        <p>In Table 1 of the paper, DAS reaches 1.00 on this cell, against 0.73 for localist alignment and 0.60 for brute-force search over neuron windows.</p>
+        <h2 class="minor">What we found: networks 1 to 9, test IIA on held-out examples</h2>
+        <p class="claim" data-claim="C19"></p>
+        <h2 class="minor">The control, side by side: the same 9 networks</h2>
+        <p class="claim" data-claim="C3"></p>
+        <p><a class="action" href="#bench">Open the network bench</a></p>
+      </div>
+      <figure class="saved" aria-labelledby="saved-caption">
+        <figcaption id="saved-caption">Saved example: network 1, its best 8 plus 8 partition and its DAS subspace</figcaption>
+        <div id="saved-body"><p class="quiet">Loading the saved example</p></div>
+      </figure>
+    </section>
+
+    <section class="halves" aria-label="The paper and our study">
+      <article class="half" aria-labelledby="paper-heading">
+        <h2 id="paper-heading">The paper: DAS on hierarchical equality</h2>
+        <h3>What it set out to do</h3>
+        <p>The paper asks whether a trained network carries the variables of a high-level causal model when no single neuron holds them. Here the network sees two pairs of objects and says whether both pairs have the same relation. The model's two variables are V1, whether the first pair is equal, and V2, whether the second pair is.</p>
+        <h3>Its method in plain terms</h3>
+        <p>DAS learns a rotation of one hidden layer and gives one block of rotated dimensions to V1 and the next block to V2. An interchange intervention swaps the V1 block in from a second input and checks whether the network's output matches what the causal model outputs under the same swap. The share of correct swaps is the IIA. The localist baselines swap whole neurons instead.</p>
+        <h3>Our reproduction: development network (seed 0) beside Table 1</h3>
+        <p class="claim" data-claim="C11"></p>
+      </article>
+      <article class="half" aria-labelledby="ours-heading">
+        <h2 id="ours-heading">Our extension: networks 1 to 9 against every equal neuron partition</h2>
+        <p>The paper's two neuron baselines look at a limited set of neuron groupings: windows of neurons, and a rounding of the DAS rotation to whole neurons. We compared DAS with the best of every split of the 16 units into two groups of 8, picked on a selection slice and scored on held-out examples, under a protocol sealed before the run.</p>
+        <h3>Cohort, networks 1 to 9: test IIA on 12,800 held-out examples each</h3>
+        <p class="claim" data-claim="C1"></p>
+        <p class="claim" data-claim="C2"></p>
+        <p class="claim" data-claim="C9"></p>
+        <h3>What the cohort result does not show</h3>
+        <p class="claim" data-claim="C22"></p>
+      </article>
+    </section>
+
+    <section id="bench" class="bench" aria-labelledby="bench-heading">
+      <h2 id="bench-heading">Network bench: networks 1 to 9, test IIA on 12,800 held-out examples each</h2>
+      <p>Pick a network and a second one to compare, read their stored evidence, and export the pair as a file the bundled checker verifies.</p>
+      <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" hidden>
+        <p>The saved results could not be loaded, so the bench cannot show a network. The text above does not depend on them.</p>
+        <button id="retry" type="button">Retry</button>
+      </div>
+      <div id="app" hidden>
+        <div class="bench-grid">
+          <div class="pickers">
+            <fieldset class="network-list">
+              <legend>Network</legend>
+              <div id="network-options" class="jacks"></div>
+            </fieldset>
+            <p class="picker"><label for="compare">Compare with</label> <select id="compare"></select></p>
+          </div>
+          <div class="evidence-view">
+            <h3 id="pair-title">Network 1 against network 8</h3>
+            <div id="pair-strips" class="stack-grid"></div>
+            <div class="scroll-region" role="region" aria-labelledby="pair-title" tabindex="0">
+              <table id="evidence-table"></table>
+            </div>
+          </div>
+        </div>
+        <figure class="chart" aria-labelledby="chart-caption">
+          <figcaption id="chart-caption">d for each of the 9 networks, with the 0.02 margin and the 90% interval around the mean</figcaption>
+          <div id="chart"></div>
+        </figure>
+        <div class="bench-actions">
+          <div id="playback" class="playback">
+            <button id="play" type="button">Step through networks</button>
+            <button id="pause" type="button">Pause</button>
+            <button id="reset" type="button">Reset</button>
+            <p class="quiet">Playback: <span id="playstate">stopped</span></p>
+          </div>
+          <div class="export">
+            <button id="export" type="button">Export this comparison</button>
+            <p id="export-status" class="quiet" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="disclosures" aria-labelledby="more-heading">
+      <h2 id="more-heading">Details</h2>
+      <details>
+        <summary>Application: how the bench works</summary>
+        <p>The bench reads data.json, which a build script writes only from results that passed the separate validation, and a second script compares every projected field back to claims.json and the result files. For the two chosen networks it shows the stored partitions, the DAS concentration, both test IIAs, d and the two disagreement counts, and it recounts those counts from the stored 0/1 strings in the browser. The export holds both networks, the browser recount, the data hash and the claim ids. Check a downloaded file with <code>python3 website/tools/check_export.py &lt;file&gt;</code> from the package folder.</p>
+      </details>
+      <details>
+        <summary>Extension: per-network results, precision, mechanism</summary>
+        <p>The protocol fixed the cohort, the success margin, the floors for factual accuracy and discordant pairs, and the decision rule before any cohort network was trained. The partition is searched over every equal split and picked on a selection slice that the test slice never touches; DAS picks its rotation seed on the same selection slice.</p>
+        <h3>Per network: networks 1 to 9</h3>
+        <p class="claim" data-claim="C4"></p>
+        <p class="claim" data-claim="C5"></p>
+        <p class="claim" data-claim="C6"></p>
+        <h3>The paper's localist baselines on networks 1 to 9</h3>
+        <p class="claim" data-claim="C7"></p>
+        <h3>Planned precision, from the power check</h3>
+        <p class="claim" data-claim="C8"></p>
+        <h3>Inclusion floors, networks 1 to 9</h3>
+        <p class="claim" data-claim="C10"></p>
+        <h3>Mechanism check: concentration against d, networks 1 to 9</h3>
+        <p class="claim" data-claim="C13"></p>
+        <h3>What each method fits</h3>
+        <p class="claim" data-claim="C20"></p>
+      </details>
+      <details>
+        <summary>Reproduction: baseline gaps, DAS level, the untrained-network control</summary>
+        <p>The networks, DAS and both localist baselines were reimplemented in plain PyTorch from the paper and the pyvene tutorial notebook, then run on our own development network before the cohort was trained.</p>
+        <h3>Baselines: development network (seed 0) against Table 1</h3>
+        <p class="claim" data-claim="C12"></p>
+        <h3>DAS level: our cohort, our development network and Figure 6a</h3>
+        <p class="claim" data-claim="C14"></p>
+        <h3>The paper's control: a frozen untrained network</h3>
+        <p class="claim" data-claim="C21"></p>
+      </details>
+      <details>
+        <summary>Methods and limits</summary>
+        <h3>Limits of this study: one cell, our reimplementation</h3>
+        <p class="claim" data-claim="C17"></p>
+        <h3>Not run</h3>
+        <p class="claim" data-claim="C18"></p>
+      </details>
+      <details id="evidence-disclosure">
+        <summary>Evidence: checks, labels and source files</summary>
+        <h3>Validation and clean rerun of the cohort run</h3>
+        <p class="claim" data-claim="C15"></p>
+        <p class="claim" data-claim="C16"></p>
+        <h3>Label and source files for each claim</h3>
+        <ul id="evidence-list" class="evidence"></ul>
+      </details>
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Paper: Geiger, Wu, Potts, Icard and Goodman, "Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations", <a href="https://arxiv.org/abs/2303.02536v4">arXiv abs page, version 4</a>, CC BY 4.0.</li>
+          <li>pyvene by Stanford NLP, Apache-2.0: its DAS tutorial notebook was read for the training setup; pyvene itself was not installed or run.</li>
+          <li>Unslop by Damir Sokolovsky, CC BY 4.0: its list of signs was used to review this page's design.</li>
+          <li>Built with Vite (MIT) and TypeScript (Apache-2.0).</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

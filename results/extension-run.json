@@ -1,0 +1,21 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 ./scripts/launch_extension.py results/extension extension.json.gz",
+ "started": "2026-12-02T02:35:59+0530",
+ "finished": "2026-12-02T02:53:23+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/extension.json",
+  "results/extension/network-1.json",
+  "results/extension/network-2.json",
+  "results/extension/network-3.json",
+  "results/extension/network-4.json",
+  "results/extension/network-5.json",
+  "results/extension/network-6.json",
+  "results/extension/network-7.json",
+  "results/extension/network-8.json",
+  "results/extension/network-9.json",
+  "results/extension/progress.jsonl"
+ ],
+ "receipts": 1
+}

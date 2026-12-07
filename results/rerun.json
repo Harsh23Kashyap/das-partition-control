@@ -1,0 +1,148 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment, environment/.venv built from environment/uv.lock (sha256 3ad68efb57f9a715585c7c838097bf900742c643fc62ecb12b26df866a1d4390); no new environment build; bytecode off (PYTHONDONTWRITEBYTECODE=1, python3 -B, PYTHONPYCACHEPREFIX on an empty directory so no cached bytecode was read); XDG_CACHE_HOME and TORCH_HOME on the same empty directory; credential-named variables removed by scripts/launch_extension.py",
+ "commands": [
+  "cd ../../toolkit && PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./.rerun-nocache/pycache XDG_CACHE_HOME=./.rerun-nocache/xdg TORCH_HOME=./.rerun-nocache/torch python3 -m prt heavy -- python3 -B ./scripts/launch_extension.py results/rerun-extension rerun-extension.json.gz"
+ ],
+ "rerun_outputs": "results/rerun-extension",
+ "rerun_receipt": {
+  "path": "results/receipts/rerun-extension.json.gz",
+  "returncode": 0,
+  "timed_out": false,
+  "seconds": 455.535,
+  "input_sha256_equal_seal": true
+ },
+ "compared": [
+  "extension.json analysis.decision",
+  "extension.json analysis.mean_difference",
+  "network-*.json brute_force_test_iia",
+  "network-*.json das_chosen_rotation_seed",
+  "network-*.json das_rotation_seeds[*].selection_iia",
+  "network-*.json das_rotation_seeds[*].test_iia",
+  "network-*.json das_test_iia",
+  "network-*.json factual_test_accuracy",
+  "network-*.json included",
+  "network-*.json localist_algorithm1_test_iia",
+  "network-*.json partition_selection_iia",
+  "network-*.json partition_test_iia",
+  "network-*.json partition_v1 (as a set)",
+  "network-*.json partition_v2 (as a set)"
+ ],
+ "excluded_fields": [
+  "network-*.json seconds",
+  "extension.json seconds_total",
+  "extension.json per_network[*].seconds",
+  "progress.jsonl t"
+ ],
+ "tolerances": {
+  "every IIA, per network": 0.002,
+  "mean difference": 0.002,
+  "chosen rotation seed, partition sets, inclusion, decision": "exact"
+ },
+ "matched": true,
+ "differences": [],
+ "rerun_internal_validation": {
+  "checks": 180,
+  "failed": [],
+  "primary_endpoint": 0.07928819444444445,
+  "decision": "supported"
+ },
+ "informational": {
+  "max_abs_iia_difference": 0.0,
+  "identical_bit_strings": {
+   "network-1.json": {
+    "test_labels": true,
+    "das_correct": true,
+    "partition_correct": true
+   },
+   "network-2.json": {
+    "test_labels": true,
+    "das_correct": true,
+    "partition_correct": true
+   },
+   "network-3.json": {
+    "test_labels": true,
+    "das_correct": true,
+    "partition_correct": true
+   },
+   "network-4.json": {
+    "test_labels": true,
+    "das_correct": true,
+    "partition_correct": true
+   },
+   "network-5.json": {
+    "test_labels": true,
+    "das_correct": true,
+    "partition_correct": true
+   },
+   "network-6.json": {
+    "test_labels": true,
+    "das_correct": true,
+    "partition_correct": true
+   },
+   "network-7.json": {
+    "test_labels": true,
+    "das_correct": true,
+    "partition_correct": true
+   },
+   "network-8.json": {
+    "test_labels": true,
+    "das_correct": true,
+    "partition_correct": true
+   },
+   "network-9.json": {
+    "test_labels": true,
+    "das_correct": true,
+    "partition_correct": true
+   }
+  },
+  "max_abs_d_difference": 0.0,
+  "mean_difference": {
+   "first": 0.07928818464279175,
+   "rerun": 0.07928818464279175,
+   "abs_difference": 0.0
+  },
+  "analysis.one_sided_95_lower": {
+   "first": 0.04262281478908279,
+   "rerun": 0.04262281478908279
+  },
+  "analysis.ci90": {
+   "first": [
+    0.04262281478908279,
+    0.11595355449650072
+   ],
+   "rerun": [
+    0.04262281478908279,
+    0.11595355449650072
+   ]
+  },
+  "analysis.sd_difference": {
+   "first": 0.0591376933124338,
+   "rerun": 0.0591376933124338
+  },
+  "analysis.networks_with_positive_difference": {
+   "first": 7,
+   "rerun": 7
+  },
+  "analysis.mean_das_test_iia": {
+   "first": 0.8641579813427396,
+   "rerun": 0.8641579813427396
+  },
+  "analysis.mean_partition_test_iia": {
+   "first": 0.7848697966999478,
+   "rerun": 0.7848697966999478
+  },
+  "analysis.mean_min_concentration": {
+   "first": 0.6884480317433676,
+   "rerun": 0.6884480317433676
+  },
+  "analysis.spearman_concentration_vs_difference": {
+   "first": 0.4166666666666667,
+   "rerun": 0.4166666666666667
+  },
+  "analysis.mechanism_check": {
+   "first": "consistent",
+   "rerun": "consistent"
+  }
+ }
+}

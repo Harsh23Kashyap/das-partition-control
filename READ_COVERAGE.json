@@ -1,0 +1,73 @@
+{
+  "paper": {
+    "title": "Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations",
+    "version": "arXiv 2303.02536v4",
+    "url": "https://arxiv.org/abs/2303.02536v4",
+    "pdf_sha256": "73eb70a24f0d67ed538152b42e6e77de5ecc14e0f537347c8ea35da945519f36"
+  },
+  "depth": "express",
+  "pages_total": 28,
+  "pages_read": 13,
+  "pages_skimmed": 15,
+  "pages_read_list": [1, 2, 3, 7, 8, 9, 10, 11, 13, 18, 19, 20, 24],
+  "pages_skimmed_list": [4, 5, 6, 12, 14, 15, 16, 17, 21, 22, 23, 25, 26, 27, 28],
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Related Work",
+    "3.5 Distributed Alignment Search",
+    "3.6 Approximate Causal Abstraction",
+    "3.7 General Experimental Setup",
+    "4 Hierarchical Equality Experiment (4.1 Low-Level Neural Model, 4.2 High-Level Models, 4.3 Discussion, 4.4 Analyzing a Randomly Initialized Network)",
+    "6 Conclusion",
+    "A.1 Training Data for DAS",
+    "A.2 Reproducibility",
+    "A.3 Brute-Force Search Baseline",
+    "A.4 Localist Alignment Baseline (Algorithm 1)",
+    "Appendix E, Figure 6 (both equality relations over training epochs)"
+  ],
+  "sections_skimmed": [
+    "3.1 to 3.4 (interventions, alignment, constructive causal abstraction, distributed interventions; Figure 1)",
+    "5 Monotonicity NLI Experiment (Table 2)",
+    "References",
+    "A.5 Subspace DAS",
+    "Appendix B Runtime Comparison (Table 3)",
+    "Remarks on the learned rotation matrix (Figure 5)",
+    "Common Questions (only the answer on orthogonal versus non-linear maps was read)",
+    "Appendix E, Figures 7 to 11"
+  ],
+  "figures_total": 11,
+  "tables_total": 3,
+  "figures_inspected": [
+    "Table 1: hierarchical equality IIA results, read in full from tables/eq-results.tex and checked on the rendered page 10",
+    "Figure 2: high-level causal model for hierarchical equality, inspected on the rendered page 10",
+    "Figure 3: DAS on a randomly initialized network, table read in full from main.tex",
+    "Figure 4: MoNLI examples and program, read from main.tex (not part of the reproduced result)",
+    "Figure 6a: d-IIT-16-oracle.png, inspected as an image",
+    "Figure 6b: d-IIT-32-oracle.png, inspected as an image"
+  ],
+  "code": {
+    "repo": "https://github.com/stanfordnlp/pyvene",
+    "commit": "9e333904dcf9e597ca76170010d17f4d4580de8d",
+    "license": "Apache-2.0",
+    "files_read": [
+      {"path": "tutorials/advanced_tutorials/DAS_Main_Introduction.ipynb", "lines": 642},
+      {"path": "pyvene/models/interventions.py (RotatedSpaceIntervention, lines 283 to 312)", "lines": 30},
+      {"path": "pyvene/models/layers.py (RotateLayer, lines 18 to 32)", "lines": 15},
+      {"path": "LICENSE", "lines": 201}
+    ]
+  },
+  "excluded": [
+    {"path": "tutorials/advanced_tutorials/DAS_Main_Introduction.ipynb markdown cells", "reason": "642 is the count of code-cell source lines, all read; the 99 markdown lines were read only to their first 250 characters per cell"},
+    {"path": "pyvene/models/mlp/modelings_mlp.py, pyvene/data_generators/causal_model.py and the rest of pyvene", "reason": "library internals called by the notebook; read only if the execution stage needs to check their behavior"},
+    {"path": "https://github.com/atticusg/InterchangeInterventions/tree/zen", "reason": "original codebase; the paper names the pyvene notebook as its replication, so the pyvene path is used instead"},
+    {"path": "Section 5 MoNLI experiment code and data", "reason": "not the reproduced result; needs a BERT-base model fine-tuned on MultiNLI"}
+  ],
+  "open_questions": [
+    "Does PyPI pyvene 0.1.8 run the notebook unchanged? The notebook installs pyvene from the git main branch, and its Trainer call uses the evaluation_strategy argument, which depends on the transformers version.",
+    "Which number is the target? Table 1 reports IIA on training data as the best of 3 rotation seeds (1.00 at 16 units, layer 1, k=8), while Figure 6a plots test IIA means near 0.95 for the same setting and the notebook's saved output reports 0.97 on 12,800 test examples.",
+    "The brute-force (0.60) and localist (0.73) baselines are not in the notebook; they have to be implemented from Appendix A.3 and Algorithm 1 in A.4.",
+    "CPU time at full scale is unmeasured; the reduced example counts must still show the gap between distributed and localist alignments.",
+    "The notebook hard-codes the device as cuda; the run must be switched to CPU."
+  ]
+}

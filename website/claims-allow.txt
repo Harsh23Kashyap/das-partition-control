@@ -1,0 +1,7 @@
+# Structural numbers in the static page that are not results.
+# 12: the scanner splits "12,800-example" in the C3 claim text and reads 12 before the comma.
+12
+# 4: arXiv version 4 of the paper.
+4
+# 4.0: the CC BY 4.0 license name.
+4.0

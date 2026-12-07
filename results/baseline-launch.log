@@ -1,0 +1,6 @@
+queued 2026-12-02T02:25:54+0530
+returncode 0 seconds 79.434 timed_out False
+{"seconds_total": 73.55, "factual_test_accuracy": 0.9997000098228455, "das_dev_iia_best": 0.9603906273841858, "das_dev_iia_mean": 0.9566926956176758, "localist_algorithm1": {"dev_iia": 0.8374218940734863, "v1": [0, 1, 2, 3, 5, 9, 13, 15], "v2": [4, 6, 7, 8, 10, 11, 12, 14]}, "pilot_paired": {"n": 12800, "das_only_correct": 923, "partition_only_correct": 244, "difference": 0.053046875}}
+
+
+exit 0 at 2026-12-02T02:27:39+0530

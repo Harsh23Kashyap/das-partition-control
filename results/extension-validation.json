@@ -1,0 +1,1139 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/network-1.json": "3b4fa312a37eba604974d897d7da300ca2c3e8a137012ac0828821060b4e272e",
+  "results/extension/network-2.json": "63ebe45c810b239a2c9803d151a70f0058eaf2846615126e42f5b277bd32b383",
+  "results/extension/network-3.json": "d14be87d3c43b95a8424de06d6b8bb534b8504a3b62da650fc9b480372f5550f",
+  "results/extension/network-4.json": "05593d763e995fdfcf1f8303a51e5649043b8fc677fea759a7bf3728ddbf9792",
+  "results/extension/network-5.json": "554724c836b27a782c75da578bf7d8eb59735a83aa5180934761968483fb56e0",
+  "results/extension/network-6.json": "06be64782a261c76442fda32ee0e77e29ff714ffe03479def7aaa8f0c65c5f67",
+  "results/extension/network-7.json": "77d455c9699b57f2569bcd8c84c65e9aecc9afd749a11a1b50470f548ae439f5",
+  "results/extension/network-8.json": "d00f539dd2d426e88264ea7ce5cffeee6a8dd8fca794bea983d5de15b3494060",
+  "results/extension/network-9.json": "3999f90c8f5f9c35c9ac85f706b8f5a1a5509277495f73377f73b9e64a714128",
+  "results/extension/extension.json": "79e344e2e2259e6a7ccc09efdc467568f6df20688d6f2ac5d0ce97d3bd3d4e19",
+  "results/extension/progress.jsonl": "c449acb603d75262f5a47fe525b34e7a6ee876e63c5edd220b3504cc724c7094",
+  "results/receipts/extension.json.gz": "4e62a527027097152c9189a274cb09597bd6a60ea73772096b31a3e417871d99",
+  "results/freeze.json": "8b35bda45d86249576a50933828d88708686de8aed9acdf79d1cbb2db8ef87a7",
+  "PROTOCOL.md": "bd505186211a1062eb64294d6d2b53a3fb554a8019760fc440bb854f7f19790f",
+  "environment/pyproject.toml": "cc2deb6d9ec6fa2dbed46bd7792ca17229b0d920227c3122273a082519f9e48f",
+  "environment/uv.lock": "3ad68efb57f9a715585c7c838097bf900742c643fc62ecb12b26df866a1d4390",
+  "results/power-check.json": "a2adf7bdad638d4f1a9fc72724d8809056e371bd9aa2e1f6bca6644fd55fee4d",
+  "scripts/power_check.py": "2f742f1b6f8c7a8147b853ae20dd6ada1013e4083538ac0c07436fa6e887f634",
+  "scripts/run_extension.py": "08f7f6cb432d8e69610d9848125767504c80076eede3d603a9fd2b4484d400cf",
+  "src/das_eq.py": "ddb271842bc2fc7458022d99ed2b4af32edd49e308b1ee2d69012c9ea4a2f457",
+  "tests/test_das_eq.py": "2b28af29e31bd176b531d172daa58c120ec35f9b35814af691265ed72eea7fc6"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "protocol constants parsed from PROTOCOL.md",
+   "ok": true,
+   "detail": "14 phrases"
+  },
+  {
+   "name": "every sealed file still matches results/freeze.json",
+   "ok": true,
+   "detail": "8 files"
+  },
+  {
+   "name": "PROTOCOL.md read for constants is the sealed PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt input hashes equal the seal for runner, library, lockfile and protocol",
+   "ok": true,
+   "detail": "{\"scripts/run_extension.py\": \"08f7f6cb432d\", \"src/das_eq.py\": \"ddb271842bc2\", \"environment/uv.lock\": \"3ad68efb57f9\", \"PROTOCOL.md\": \"bd505186211a\"}"
+  },
+  {
+   "name": "receipt: exit 0, not timed out, runner wrote to this run directory",
+   "ok": true,
+   "detail": "cmd tail results/extension"
+  },
+  {
+   "name": "12,870 partitions in the protocol equals C(16, 8)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run config matches the protocol (cohort, replacements, layer, k, rotation seeds, slice seeds and sizes, margins)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection and test slices use different seed bases",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network-1.json: record seed equals file name",
+   "ok": true,
+   "detail": "record says 1"
+  },
+  {
+   "name": "network-2.json: record seed equals file name",
+   "ok": true,
+   "detail": "record says 2"
+  },
+  {
+   "name": "network-3.json: record seed equals file name",
+   "ok": true,
+   "detail": "record says 3"
+  },
+  {
+   "name": "network-4.json: record seed equals file name",
+   "ok": true,
+   "detail": "record says 4"
+  },
+  {
+   "name": "network-5.json: record seed equals file name",
+   "ok": true,
+   "detail": "record says 5"
+  },
+  {
+   "name": "network-6.json: record seed equals file name",
+   "ok": true,
+   "detail": "record says 6"
+  },
+  {
+   "name": "network-7.json: record seed equals file name",
+   "ok": true,
+   "detail": "record says 7"
+  },
+  {
+   "name": "network-8.json: record seed equals file name",
+   "ok": true,
+   "detail": "record says 8"
+  },
+  {
+   "name": "network-9.json: record seed equals file name",
+   "ok": true,
+   "detail": "record says 9"
+  },
+  {
+   "name": "network files are exactly the seeds the inclusion rule runs",
+   "ok": true,
+   "detail": "files [1, 2, 3, 4, 5, 6, 7, 8, 9], expected [1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "network 1: included flag follows factual accuracy >= 0.99",
+   "ok": true,
+   "detail": "accuracy 0.9986000061035156"
+  },
+  {
+   "name": "network 1: factual accuracy is a share of 10,000 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 2: included flag follows factual accuracy >= 0.99",
+   "ok": true,
+   "detail": "accuracy 0.9993000030517578"
+  },
+  {
+   "name": "network 2: factual accuracy is a share of 10,000 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 3: included flag follows factual accuracy >= 0.99",
+   "ok": true,
+   "detail": "accuracy 0.998199999332428"
+  },
+  {
+   "name": "network 3: factual accuracy is a share of 10,000 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 4: included flag follows factual accuracy >= 0.99",
+   "ok": true,
+   "detail": "accuracy 0.996999979019165"
+  },
+  {
+   "name": "network 4: factual accuracy is a share of 10,000 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 5: included flag follows factual accuracy >= 0.99",
+   "ok": true,
+   "detail": "accuracy 0.9998000264167786"
+  },
+  {
+   "name": "network 5: factual accuracy is a share of 10,000 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 6: included flag follows factual accuracy >= 0.99",
+   "ok": true,
+   "detail": "accuracy 0.9972000122070312"
+  },
+  {
+   "name": "network 6: factual accuracy is a share of 10,000 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 7: included flag follows factual accuracy >= 0.99",
+   "ok": true,
+   "detail": "accuracy 0.9944999814033508"
+  },
+  {
+   "name": "network 7: factual accuracy is a share of 10,000 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 8: included flag follows factual accuracy >= 0.99",
+   "ok": true,
+   "detail": "accuracy 0.9994999766349792"
+  },
+  {
+   "name": "network 8: factual accuracy is a share of 10,000 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 9: included flag follows factual accuracy >= 0.99",
+   "ok": true,
+   "detail": "accuracy 0.9994000196456909"
+  },
+  {
+   "name": "network 9: factual accuracy is a share of 10,000 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort size equals the protocol's 9 and the t quantile's degrees of freedom",
+   "ok": true,
+   "detail": "9 included"
+  },
+  {
+   "name": "summary included count and excluded list match the files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary per_network rows follow run order",
+   "ok": true,
+   "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "progress.jsonl closes each network once, in run order",
+   "ok": true,
+   "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "network 1: label and correctness strings are 12,800 characters of 0 and 1",
+   "ok": true,
+   "detail": "{\"test_labels\": 12800, \"das_correct\": 12800, \"partition_correct\": 12800}"
+  },
+  {
+   "name": "network 1: DAS test IIA equals its correctness string",
+   "ok": true,
+   "detail": "10390/12800 = 0.811719, stored 0.811718761920929"
+  },
+  {
+   "name": "network 1: partition test IIA equals its correctness string",
+   "ok": true,
+   "detail": "8899/12800 = 0.695234, stored 0.6952343583106995"
+  },
+  {
+   "name": "network 1: d equals the paired count difference",
+   "ok": true,
+   "detail": "0.116484"
+  },
+  {
+   "name": "network 1: discordant counts recount exactly",
+   "ok": true,
+   "detail": "2535 and 1044"
+  },
+  {
+   "name": "network 1: exact McNemar p recomputes",
+   "ok": true,
+   "detail": "4.138e-141"
+  },
+  {
+   "name": "network 1: chosen rotation seed has the highest selection IIA",
+   "ok": true,
+   "detail": "chosen 0"
+  },
+  {
+   "name": "network 1: chosen seed's test IIA is the reported DAS test IIA",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 1: every other IIA is a share of 12,800 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 1: partition splits the 16 neurons into 8 plus 8",
+   "ok": true,
+   "detail": "[0, 1, 5, 8, 9, 10, 14, 15] | [2, 3, 4, 6, 7, 11, 12, 13]"
+  },
+  {
+   "name": "network 1: V1 and V2 concentrations are equal and within [0.5, 1]",
+   "ok": true,
+   "detail": "0.714752, 0.714752"
+  },
+  {
+   "name": "network 1: top-8 overlap is a multiple of 1/8",
+   "ok": true,
+   "detail": "0.625"
+  },
+  {
+   "name": "network 1: progress factual accuracy equals the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 1: summary row equals the network file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 2: label and correctness strings are 12,800 characters of 0 and 1",
+   "ok": true,
+   "detail": "{\"test_labels\": 12800, \"das_correct\": 12800, \"partition_correct\": 12800}"
+  },
+  {
+   "name": "network 2: DAS test IIA equals its correctness string",
+   "ok": true,
+   "detail": "11249/12800 = 0.878828, stored 0.8788281083106995"
+  },
+  {
+   "name": "network 2: partition test IIA equals its correctness string",
+   "ok": true,
+   "detail": "11251/12800 = 0.878984, stored 0.8789843916893005"
+  },
+  {
+   "name": "network 2: d equals the paired count difference",
+   "ok": true,
+   "detail": "-0.000156"
+  },
+  {
+   "name": "network 2: discordant counts recount exactly",
+   "ok": true,
+   "detail": "825 and 827"
+  },
+  {
+   "name": "network 2: exact McNemar p recomputes",
+   "ok": true,
+   "detail": "0.9804"
+  },
+  {
+   "name": "network 2: chosen rotation seed has the highest selection IIA",
+   "ok": true,
+   "detail": "chosen 0"
+  },
+  {
+   "name": "network 2: chosen seed's test IIA is the reported DAS test IIA",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 2: every other IIA is a share of 12,800 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 2: partition splits the 16 neurons into 8 plus 8",
+   "ok": true,
+   "detail": "[0, 2, 3, 4, 7, 9, 12, 15] | [1, 5, 6, 8, 10, 11, 13, 14]"
+  },
+  {
+   "name": "network 2: V1 and V2 concentrations are equal and within [0.5, 1]",
+   "ok": true,
+   "detail": "0.719138, 0.719138"
+  },
+  {
+   "name": "network 2: top-8 overlap is a multiple of 1/8",
+   "ok": true,
+   "detail": "0.625"
+  },
+  {
+   "name": "network 2: progress factual accuracy equals the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 2: summary row equals the network file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 3: label and correctness strings are 12,800 characters of 0 and 1",
+   "ok": true,
+   "detail": "{\"test_labels\": 12800, \"das_correct\": 12800, \"partition_correct\": 12800}"
+  },
+  {
+   "name": "network 3: DAS test IIA equals its correctness string",
+   "ok": true,
+   "detail": "10743/12800 = 0.839297, stored 0.8392968773841858"
+  },
+  {
+   "name": "network 3: partition test IIA equals its correctness string",
+   "ok": true,
+   "detail": "9314/12800 = 0.727656, stored 0.7276562452316284"
+  },
+  {
+   "name": "network 3: d equals the paired count difference",
+   "ok": true,
+   "detail": "0.111641"
+  },
+  {
+   "name": "network 3: discordant counts recount exactly",
+   "ok": true,
+   "detail": "2174 and 745"
+  },
+  {
+   "name": "network 3: exact McNemar p recomputes",
+   "ok": true,
+   "detail": "1.161e-160"
+  },
+  {
+   "name": "network 3: chosen rotation seed has the highest selection IIA",
+   "ok": true,
+   "detail": "chosen 1"
+  },
+  {
+   "name": "network 3: chosen seed's test IIA is the reported DAS test IIA",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 3: every other IIA is a share of 12,800 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 3: partition splits the 16 neurons into 8 plus 8",
+   "ok": true,
+   "detail": "[1, 2, 3, 4, 6, 11, 13, 14] | [0, 5, 7, 8, 9, 10, 12, 15]"
+  },
+  {
+   "name": "network 3: V1 and V2 concentrations are equal and within [0.5, 1]",
+   "ok": true,
+   "detail": "0.671030, 0.671030"
+  },
+  {
+   "name": "network 3: top-8 overlap is a multiple of 1/8",
+   "ok": true,
+   "detail": "0.5"
+  },
+  {
+   "name": "network 3: progress factual accuracy equals the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 3: summary row equals the network file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 4: label and correctness strings are 12,800 characters of 0 and 1",
+   "ok": true,
+   "detail": "{\"test_labels\": 12800, \"das_correct\": 12800, \"partition_correct\": 12800}"
+  },
+  {
+   "name": "network 4: DAS test IIA equals its correctness string",
+   "ok": true,
+   "detail": "10867/12800 = 0.848984, stored 0.8489843606948853"
+  },
+  {
+   "name": "network 4: partition test IIA equals its correctness string",
+   "ok": true,
+   "detail": "9305/12800 = 0.726953, stored 0.7269531488418579"
+  },
+  {
+   "name": "network 4: d equals the paired count difference",
+   "ok": true,
+   "detail": "0.122031"
+  },
+  {
+   "name": "network 4: discordant counts recount exactly",
+   "ok": true,
+   "detail": "2260 and 698"
+  },
+  {
+   "name": "network 4: exact McNemar p recomputes",
+   "ok": true,
+   "detail": "1.473e-190"
+  },
+  {
+   "name": "network 4: chosen rotation seed has the highest selection IIA",
+   "ok": true,
+   "detail": "chosen 2"
+  },
+  {
+   "name": "network 4: chosen seed's test IIA is the reported DAS test IIA",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 4: every other IIA is a share of 12,800 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 4: partition splits the 16 neurons into 8 plus 8",
+   "ok": true,
+   "detail": "[0, 4, 5, 7, 8, 11, 12, 14] | [1, 2, 3, 6, 9, 10, 13, 15]"
+  },
+  {
+   "name": "network 4: V1 and V2 concentrations are equal and within [0.5, 1]",
+   "ok": true,
+   "detail": "0.678419, 0.678419"
+  },
+  {
+   "name": "network 4: top-8 overlap is a multiple of 1/8",
+   "ok": true,
+   "detail": "0.875"
+  },
+  {
+   "name": "network 4: progress factual accuracy equals the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 4: summary row equals the network file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 5: label and correctness strings are 12,800 characters of 0 and 1",
+   "ok": true,
+   "detail": "{\"test_labels\": 12800, \"das_correct\": 12800, \"partition_correct\": 12800}"
+  },
+  {
+   "name": "network 5: DAS test IIA equals its correctness string",
+   "ok": true,
+   "detail": "12225/12800 = 0.955078, stored 0.955078125"
+  },
+  {
+   "name": "network 5: partition test IIA equals its correctness string",
+   "ok": true,
+   "detail": "11346/12800 = 0.886406, stored 0.8864062428474426"
+  },
+  {
+   "name": "network 5: d equals the paired count difference",
+   "ok": true,
+   "detail": "0.068672"
+  },
+  {
+   "name": "network 5: discordant counts recount exactly",
+   "ok": true,
+   "detail": "1187 and 308"
+  },
+  {
+   "name": "network 5: exact McNemar p recomputes",
+   "ok": true,
+   "detail": "1.096e-121"
+  },
+  {
+   "name": "network 5: chosen rotation seed has the highest selection IIA",
+   "ok": true,
+   "detail": "chosen 0"
+  },
+  {
+   "name": "network 5: chosen seed's test IIA is the reported DAS test IIA",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 5: every other IIA is a share of 12,800 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 5: partition splits the 16 neurons into 8 plus 8",
+   "ok": true,
+   "detail": "[1, 5, 6, 9, 10, 13, 14, 15] | [0, 2, 3, 4, 7, 8, 11, 12]"
+  },
+  {
+   "name": "network 5: V1 and V2 concentrations are equal and within [0.5, 1]",
+   "ok": true,
+   "detail": "0.715630, 0.715630"
+  },
+  {
+   "name": "network 5: top-8 overlap is a multiple of 1/8",
+   "ok": true,
+   "detail": "0.75"
+  },
+  {
+   "name": "network 5: progress factual accuracy equals the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 5: summary row equals the network file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 6: label and correctness strings are 12,800 characters of 0 and 1",
+   "ok": true,
+   "detail": "{\"test_labels\": 12800, \"das_correct\": 12800, \"partition_correct\": 12800}"
+  },
+  {
+   "name": "network 6: DAS test IIA equals its correctness string",
+   "ok": true,
+   "detail": "10274/12800 = 0.802656, stored 0.8026562333106995"
+  },
+  {
+   "name": "network 6: partition test IIA equals its correctness string",
+   "ok": true,
+   "detail": "9019/12800 = 0.704609, stored 0.7046093940734863"
+  },
+  {
+   "name": "network 6: d equals the paired count difference",
+   "ok": true,
+   "detail": "0.098047"
+  },
+  {
+   "name": "network 6: discordant counts recount exactly",
+   "ok": true,
+   "detail": "2655 and 1400"
+  },
+  {
+   "name": "network 6: exact McNemar p recomputes",
+   "ok": true,
+   "detail": "1.003e-87"
+  },
+  {
+   "name": "network 6: chosen rotation seed has the highest selection IIA",
+   "ok": true,
+   "detail": "chosen 1"
+  },
+  {
+   "name": "network 6: chosen seed's test IIA is the reported DAS test IIA",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 6: every other IIA is a share of 12,800 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 6: partition splits the 16 neurons into 8 plus 8",
+   "ok": true,
+   "detail": "[2, 3, 4, 6, 9, 10, 11, 14] | [0, 1, 5, 7, 8, 12, 13, 15]"
+  },
+  {
+   "name": "network 6: V1 and V2 concentrations are equal and within [0.5, 1]",
+   "ok": true,
+   "detail": "0.675012, 0.675012"
+  },
+  {
+   "name": "network 6: top-8 overlap is a multiple of 1/8",
+   "ok": true,
+   "detail": "0.5"
+  },
+  {
+   "name": "network 6: progress factual accuracy equals the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 6: summary row equals the network file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 7: label and correctness strings are 12,800 characters of 0 and 1",
+   "ok": true,
+   "detail": "{\"test_labels\": 12800, \"das_correct\": 12800, \"partition_correct\": 12800}"
+  },
+  {
+   "name": "network 7: DAS test IIA equals its correctness string",
+   "ok": true,
+   "detail": "10259/12800 = 0.801484, stored 0.8014843463897705"
+  },
+  {
+   "name": "network 7: partition test IIA equals its correctness string",
+   "ok": true,
+   "detail": "8162/12800 = 0.637656, stored 0.6376562714576721"
+  },
+  {
+   "name": "network 7: d equals the paired count difference",
+   "ok": true,
+   "detail": "0.163828"
+  },
+  {
+   "name": "network 7: discordant counts recount exactly",
+   "ok": true,
+   "detail": "3202 and 1105"
+  },
+  {
+   "name": "network 7: exact McNemar p recomputes",
+   "ok": true,
+   "detail": "1.617e-233"
+  },
+  {
+   "name": "network 7: chosen rotation seed has the highest selection IIA",
+   "ok": true,
+   "detail": "chosen 2"
+  },
+  {
+   "name": "network 7: chosen seed's test IIA is the reported DAS test IIA",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 7: every other IIA is a share of 12,800 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 7: partition splits the 16 neurons into 8 plus 8",
+   "ok": true,
+   "detail": "[2, 5, 6, 8, 9, 10, 11, 14] | [0, 1, 3, 4, 7, 12, 13, 15]"
+  },
+  {
+   "name": "network 7: V1 and V2 concentrations are equal and within [0.5, 1]",
+   "ok": true,
+   "detail": "0.734543, 0.734543"
+  },
+  {
+   "name": "network 7: top-8 overlap is a multiple of 1/8",
+   "ok": true,
+   "detail": "0.625"
+  },
+  {
+   "name": "network 7: progress factual accuracy equals the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 7: summary row equals the network file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 8: label and correctness strings are 12,800 characters of 0 and 1",
+   "ok": true,
+   "detail": "{\"test_labels\": 12800, \"das_correct\": 12800, \"partition_correct\": 12800}"
+  },
+  {
+   "name": "network 8: DAS test IIA equals its correctness string",
+   "ok": true,
+   "detail": "11908/12800 = 0.930312, stored 0.9303125143051147"
+  },
+  {
+   "name": "network 8: partition test IIA equals its correctness string",
+   "ok": true,
+   "detail": "12093/12800 = 0.944766, stored 0.9447656273841858"
+  },
+  {
+   "name": "network 8: d equals the paired count difference",
+   "ok": true,
+   "detail": "-0.014453"
+  },
+  {
+   "name": "network 8: discordant counts recount exactly",
+   "ok": true,
+   "detail": "439 and 624"
+  },
+  {
+   "name": "network 8: exact McNemar p recomputes",
+   "ok": true,
+   "detail": "1.537e-08"
+  },
+  {
+   "name": "network 8: chosen rotation seed has the highest selection IIA",
+   "ok": true,
+   "detail": "chosen 1"
+  },
+  {
+   "name": "network 8: chosen seed's test IIA is the reported DAS test IIA",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 8: every other IIA is a share of 12,800 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 8: partition splits the 16 neurons into 8 plus 8",
+   "ok": true,
+   "detail": "[1, 3, 4, 5, 6, 9, 11, 12] | [0, 2, 7, 8, 10, 13, 14, 15]"
+  },
+  {
+   "name": "network 8: V1 and V2 concentrations are equal and within [0.5, 1]",
+   "ok": true,
+   "detail": "0.660549, 0.660549"
+  },
+  {
+   "name": "network 8: top-8 overlap is a multiple of 1/8",
+   "ok": true,
+   "detail": "0.625"
+  },
+  {
+   "name": "network 8: progress factual accuracy equals the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 8: summary row equals the network file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 9: label and correctness strings are 12,800 characters of 0 and 1",
+   "ok": true,
+   "detail": "{\"test_labels\": 12800, \"das_correct\": 12800, \"partition_correct\": 12800}"
+  },
+  {
+   "name": "network 9: DAS test IIA equals its correctness string",
+   "ok": true,
+   "detail": "11636/12800 = 0.909062, stored 0.9090625047683716"
+  },
+  {
+   "name": "network 9: partition test IIA equals its correctness string",
+   "ok": true,
+   "detail": "11028/12800 = 0.861563, stored 0.8615624904632568"
+  },
+  {
+   "name": "network 9: d equals the paired count difference",
+   "ok": true,
+   "detail": "0.047500"
+  },
+  {
+   "name": "network 9: discordant counts recount exactly",
+   "ok": true,
+   "detail": "1094 and 486"
+  },
+  {
+   "name": "network 9: exact McNemar p recomputes",
+   "ok": true,
+   "detail": "5.662e-54"
+  },
+  {
+   "name": "network 9: chosen rotation seed has the highest selection IIA",
+   "ok": true,
+   "detail": "chosen 1"
+  },
+  {
+   "name": "network 9: chosen seed's test IIA is the reported DAS test IIA",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 9: every other IIA is a share of 12,800 examples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 9: partition splits the 16 neurons into 8 plus 8",
+   "ok": true,
+   "detail": "[0, 2, 3, 6, 8, 9, 12, 15] | [1, 4, 5, 7, 10, 11, 13, 14]"
+  },
+  {
+   "name": "network 9: V1 and V2 concentrations are equal and within [0.5, 1]",
+   "ok": true,
+   "detail": "0.626960, 0.626959"
+  },
+  {
+   "name": "network 9: top-8 overlap is a multiple of 1/8",
+   "ok": true,
+   "detail": "0.875"
+  },
+  {
+   "name": "network 9: progress factual accuracy equals the record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "network 9: summary row equals the network file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary mean_difference recomputes",
+   "ok": true,
+   "detail": "recomputed 0.079288, stored 0.07928818464279175"
+  },
+  {
+   "name": "summary sd_difference recomputes",
+   "ok": true,
+   "detail": "recomputed 0.059138, stored 0.0591376933124338"
+  },
+  {
+   "name": "summary se_difference recomputes",
+   "ok": true,
+   "detail": "recomputed 0.019713, stored 0.019712564437477934"
+  },
+  {
+   "name": "summary one_sided_95_lower recomputes",
+   "ok": true,
+   "detail": "recomputed 0.042623, stored 0.04262281478908279"
+  },
+  {
+   "name": "summary mean_das_test_iia recomputes",
+   "ok": true,
+   "detail": "recomputed 0.864158, stored 0.8641579813427396"
+  },
+  {
+   "name": "summary mean_partition_test_iia recomputes",
+   "ok": true,
+   "detail": "recomputed 0.784870, stored 0.7848697966999478"
+  },
+  {
+   "name": "summary mean_min_concentration recomputes",
+   "ok": true,
+   "detail": "recomputed 0.688448, stored 0.6884480317433676"
+  },
+  {
+   "name": "summary 90% interval recomputes",
+   "ok": true,
+   "detail": "[0.0426, 0.1160]"
+  },
+  {
+   "name": "summary networks_with_positive_difference recounts",
+   "ok": true,
+   "detail": "7"
+  },
+  {
+   "name": "summary networks_below_discordant_floor recounts",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "summary decision follows the protocol's ordered rules",
+   "ok": true,
+   "detail": "supported"
+  },
+  {
+   "name": "summary Spearman correlation recomputes (average ranks)",
+   "ok": true,
+   "detail": "0.4167; ties in concentration False, in d False"
+  },
+  {
+   "name": "summary mechanism check follows the 0.90 rule",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis printed into the receipt at run time equals the summary file",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: reverse network 1's DAS correctness string (IIA unchanged, pairing broken)",
+   "rejected": true,
+   "first_failed_check": "network 1: discordant counts recount exactly"
+  },
+  {
+   "name": "reorder: swap the records of networks 2 and 8 between their files",
+   "rejected": true,
+   "first_failed_check": "network-2.json: record seed equals file name"
+  },
+  {
+   "name": "reorder: reverse the per_network rows in extension.json",
+   "rejected": true,
+   "first_failed_check": "summary per_network rows follow run order"
+  },
+  {
+   "name": "score change: raise network 5's DAS test IIA and d by 0.01",
+   "rejected": true,
+   "first_failed_check": "network 5: DAS test IIA equals its correctness string"
+  },
+  {
+   "name": "score change: lower network 3's partition test IIA by one example (1/12,800)",
+   "rejected": true,
+   "first_failed_check": "network 3: partition test IIA equals its correctness string"
+  },
+  {
+   "name": "score change: raise the summary mean difference by 0.001",
+   "rejected": true,
+   "first_failed_check": "summary mean_difference recomputes"
+  },
+  {
+   "name": "score change: raise the mean difference printed in the run receipt by 0.001",
+   "rejected": true,
+   "first_failed_check": "analysis printed into the receipt at run time equals the summary file"
+  },
+  {
+   "name": "membership change: drop network-9.json from the cohort",
+   "rejected": true,
+   "first_failed_check": "network files are exactly the seeds the inclusion rule runs"
+  },
+  {
+   "name": "membership change: add replacement seed 10 although 9 networks were included",
+   "rejected": true,
+   "first_failed_check": "network files are exactly the seeds the inclusion rule runs"
+  },
+  {
+   "name": "membership change: mark network 4 excluded",
+   "rejected": true,
+   "first_failed_check": "network 4: included flag follows factual accuracy >= 0.99"
+  },
+  {
+   "name": "membership change: swap one neuron between network 6's partition V1 and V2",
+   "rejected": true,
+   "first_failed_check": "network 6: summary row equals the network file"
+  },
+  {
+   "name": "membership change: move one neuron of network 7 from V2 to V1 (9 plus 7)",
+   "rejected": true,
+   "first_failed_check": "network 7: partition splits the 16 neurons into 8 plus 8"
+  },
+  {
+   "name": "label flip: flip network 7's first test label and both correctness bits it decides",
+   "rejected": true,
+   "first_failed_check": "network 7: DAS test IIA equals its correctness string"
+  },
+  {
+   "name": "label flip: flip one DAS correctness bit in network 1",
+   "rejected": true,
+   "first_failed_check": "network 1: DAS test IIA equals its correctness string"
+  },
+  {
+   "name": "label flip: change the summary decision label to tie",
+   "rejected": true,
+   "first_failed_check": "summary decision follows the protocol's ordered rules"
+  },
+  {
+   "name": "hash: change the equivalence margin in PROTOCOL.md from 0.02 to 0.03",
+   "rejected": true,
+   "first_failed_check": "PROTOCOL.md read for constants is the sealed PROTOCOL.md"
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.07928819444444445,
+  "mean_difference": 0.07928819444444445,
+  "sd_difference": 0.0591377022638461,
+  "se_difference": 0.019712567421282034,
+  "one_sided_95_lower": 0.04262281904085986,
+  "ci90": [
+   0.04262281904085986,
+   0.11595356984802903
+  ],
+  "decision": "supported",
+  "included_networks": 9,
+  "networks_with_positive_difference": 7,
+  "mean_das_test_iia": 0.8641579861111112,
+  "mean_partition_test_iia": 0.7848697916666667,
+  "mean_min_concentration": 0.6884480317433676,
+  "networks_below_discordant_floor": 0,
+  "lowest_discordant_pairs": 1063,
+  "spearman_concentration_vs_difference": 0.4166666666666667,
+  "mechanism_check": "consistent",
+  "per_network": {
+   "1": {
+    "das_correct": 10390,
+    "partition_correct": 8899,
+    "n": 12800,
+    "d": 0.116484375,
+    "das_only": 2535,
+    "partition_only": 1044,
+    "mcnemar_p": 4.1384963436896784e-141,
+    "min_concentration": 0.7147515416145325,
+    "test_labels_sha256": "b4697ea03f224d87f204d71cb904decd87a2591f4f821ca98770076904b37f61"
+   },
+   "2": {
+    "das_correct": 11249,
+    "partition_correct": 11251,
+    "n": 12800,
+    "d": -0.00015625,
+    "das_only": 825,
+    "partition_only": 827,
+    "mcnemar_p": 0.9803723042442156,
+    "min_concentration": 0.7191383838653564,
+    "test_labels_sha256": "243dda533911fa845126a06f4638add57875519cbdc3748bfd118d333706d19c"
+   },
+   "3": {
+    "das_correct": 10743,
+    "partition_correct": 9314,
+    "n": 12800,
+    "d": 0.111640625,
+    "das_only": 2174,
+    "partition_only": 745,
+    "mcnemar_p": 1.1609441970501203e-160,
+    "min_concentration": 0.6710302233695984,
+    "test_labels_sha256": "293d20e7e8577c2628b7fae0c1ba85210103dc0f5782e1aec8a7622672c8ab4b"
+   },
+   "4": {
+    "das_correct": 10867,
+    "partition_correct": 9305,
+    "n": 12800,
+    "d": 0.12203125,
+    "das_only": 2260,
+    "partition_only": 698,
+    "mcnemar_p": 1.4732707066493492e-190,
+    "min_concentration": 0.6784191727638245,
+    "test_labels_sha256": "86e02c39e14e6628c16d3ed480a49e79e16cf8d912a5baa3078b66e48e177696"
+   },
+   "5": {
+    "das_correct": 12225,
+    "partition_correct": 11346,
+    "n": 12800,
+    "d": 0.068671875,
+    "das_only": 1187,
+    "partition_only": 308,
+    "mcnemar_p": 1.0961475920249465e-121,
+    "min_concentration": 0.7156298160552979,
+    "test_labels_sha256": "76c20f6886e1851ab47c637d55a237fc783c7500e5ec6327e00fc9c9ee99e1ed"
+   },
+   "6": {
+    "das_correct": 10274,
+    "partition_correct": 9019,
+    "n": 12800,
+    "d": 0.098046875,
+    "das_only": 2655,
+    "partition_only": 1400,
+    "mcnemar_p": 1.0027592026894615e-87,
+    "min_concentration": 0.675012469291687,
+    "test_labels_sha256": "2f1086ebbd3c53437b4f1c035b3a0abc0e4cdbdbdf95232e3b9a4bb382c05906"
+   },
+   "7": {
+    "das_correct": 10259,
+    "partition_correct": 8162,
+    "n": 12800,
+    "d": 0.163828125,
+    "das_only": 3202,
+    "partition_only": 1105,
+    "mcnemar_p": 1.6172549249462145e-233,
+    "min_concentration": 0.7345426082611084,
+    "test_labels_sha256": "670d5cc75bfd352084649608e636015f5fc4f73a3f50e7ab27debd6fad4d3066"
+   },
+   "8": {
+    "das_correct": 11908,
+    "partition_correct": 12093,
+    "n": 12800,
+    "d": -0.014453125,
+    "das_only": 439,
+    "partition_only": 624,
+    "mcnemar_p": 1.537433049222097e-08,
+    "min_concentration": 0.6605486273765564,
+    "test_labels_sha256": "723e180a153c1c3611f03c1d3a7b0447fbaf6116371f52890699dd6fb0aa2af1"
+   },
+   "9": {
+    "das_correct": 11636,
+    "partition_correct": 11028,
+    "n": 12800,
+    "d": 0.0475,
+    "das_only": 1094,
+    "partition_only": 486,
+    "mcnemar_p": 5.66198818478597e-54,
+    "min_concentration": 0.6269594430923462,
+    "test_labels_sha256": "66253ec47747bc61941123a3b9c6ed9c66a38fdeaebf346790cddc3d0e718531"
+   }
+  }
+ },
+ "not_checked": [
+  "Whether the chosen partition and rotation are the best on the selection slice: the selection-slice correctness is not stored; the clean rerun repeats the search.",
+  "A flip of test_labels alone, with both correctness strings left unchanged, changes no stored count; the clean rerun compares the regenerated labels exactly.",
+  "Concentration, overlap, localist and brute-force IIAs are range and grid checked only; recomputing them needs the trained weights."
+ ]
+}
