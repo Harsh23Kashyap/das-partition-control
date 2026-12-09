@@ -21,7 +21,7 @@ function claimText(): Plugin {
   };
 }
 
-// SITE_BASE is the path the host serves the site under; Codex sets it at deploy time.
+// SITE_BASE is the path served by the host.
 export default defineConfig({
   base: process.env.SITE_BASE ?? "./",
   plugins: [claimText()],
